@@ -2,7 +2,7 @@
 
 Predict the chance a loan applicant will default, and see **why**. An XGBoost model with SHAP explanations, served through a FastAPI backend and a web interface.
 
-![Screenshot of the app](docs/loan_screenshot.png)
+![Screenshot of the app](loan_screenshot.png)
 
 **Live demo:** _add your Render link here_
 
