@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit Risk Assessment</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <h1>Will this loan be repaid?</h1>
+    <p>Enter an application. The model estimates the chance of default and shows which details pushed the decision.</p>
+  </header>
+
+  <div class="layout">
+    <form id="form" class="sheet" autocomplete="off">
+      <div class="samples">
+        <span>Try an example</span>
+        <button type="button" data-sample="low">Steady borrower</button>
+        <button type="button" data-sample="high">Stretched borrower</button>
+      </div>
+
+      <h2>Applicant</h2>
+      <div class="fields">
+        <label>Age<input type="number" name="person_age" min="18" max="100" step="1" required></label>
+        <label>Annual income ($)<input type="number" name="person_income" min="1" step="1" required></label>
+        <label>Home<select name="person_home_ownership"><option value="RENT">Rents</option><option value="MORTGAGE">Mortgage</option><option value="OWN">Owns</option><option value="OTHER">Other</option></select></label>
+        <label>Years employed<input type="number" name="person_emp_length" min="0" max="60" step="0.5" required></label>
+      </div>
+
+      <h2>Loan</h2>
+      <div class="fields">
+        <label>Amount ($)<input type="number" name="loan_amnt" min="1" step="1" required></label>
+        <label>Interest rate (%)<input type="number" name="loan_int_rate" min="0" step="0.01" required></label>
+        <label>Purpose<select name="loan_intent"><option value="PERSONAL">Personal</option><option value="EDUCATION">Education</option><option value="MEDICAL">Medical</option><option value="VENTURE">Venture</option><option value="HOMEIMPROVEMENT">Home improvement</option><option value="DEBTCONSOLIDATION">Debt consolidation</option></select></label>
+        <label>Grade<select name="loan_grade"><option>A</option><option>B</option><option selected>C</option><option>D</option><option>E</option><option>F</option><option>G</option></select></label>
+        <label class="wide">Loan as share of income<input type="text" name="loan_percent_income" readonly placeholder="Calculated from amount and income"></label>
+      </div>
+
+      <h2>Credit history</h2>
+      <div class="fields">
+        <label>Years of history<input type="number" name="cb_person_cred_hist_length" min="0" step="1" required></label>
+        <label>Past default on file<select name="cb_person_default_on_file"><option value="N">No</option><option value="Y">Yes</option></select></label>
+      </div>
+
+      <button class="go" type="submit"><span>Assess risk</span></button>
+    </form>
+
+    <section id="result" class="result" aria-live="polite">
+      <div class="empty">
+        <svg viewBox="0 0 220 125" aria-hidden="true"><path class="track" d="M20 110 A90 90 0 0 1 200 110"/></svg>
+        <p>Your assessment will appear here.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="/static/script.js"></script>
+</body>
+</html>
