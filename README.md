@@ -4,7 +4,7 @@ Predict the chance a loan applicant will default, and see **why**. An XGBoost mo
 
 ![Screenshot of the app](loan_screenshot.png)
 
-**Live demo:** _add your Render link here_
+**Live demo:**  https://explainable-credit-risk-api-1.onrender.com
 
 ## Features
 
